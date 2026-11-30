@@ -1,0 +1,204 @@
+# Gold questions for the Access-A-Ride document assistant.
+#
+#   sources   chunk-id prefixes ("doc:unit") where the answer is stated; a retrieved
+#             chunk counts as a hit if its id starts with one of them
+#   must      regexes that must ALL match the answer (lowercased) for it to be correct
+#   answerable: false  the documents do not contain the answer; the model must decline
+#
+# Every fact was checked against the extracted text on 2026-11-30.
+# Tags: rider (AAR guide), regulation (49 CFR 37 F), audit, multi_doc, unanswerable
+
+- id: r01
+  question: How far in advance can I reserve an Access-A-Ride trip?
+  tags: [rider]
+  sources: [aar_guide_2024:p34, aar_guide_2024:p5]
+  must: ['(1.2|one to two|one or two|1 to 2|one-to-two) days?']
+
+- id: r02
+  question: After my scheduled pickup time, how long should I be prepared to wait for the vehicle?
+  tags: [rider]
+  sources: [aar_guide_2024:p38]
+  must: ['30']
+
+- id: r03
+  question: How long does the driver wait at the pickup location before I am marked as a no-show?
+  tags: [rider]
+  sources: [aar_guide_2024:p47]
+  must: ['(5|five) minutes']
+
+- id: r04
+  question: What is the latest I can cancel a trip without it being a late cancellation?
+  tags: [rider]
+  sources: [aar_guide_2024:p37, aar_guide_2024:p45]
+  must: ['(two|2) hours']
+
+- id: r05
+  question: How much does an Access-A-Ride trip cost?
+  tags: [rider]
+  sources: [aar_guide_2024:p21]
+  must: ['full fare']
+
+- id: r06
+  question: Does my personal care attendant have to pay a fare?
+  tags: [rider]
+  sources: [aar_guide_2024:p9, aar_guide_2024:p16, aar_guide_2024:p10]
+  must: ['(free|no fare|not charged|do not pay|does not pay|doesn.t pay|don.t pay|no charge)']
+
+- id: r07
+  question: Do guests traveling with me have to pay?
+  tags: [rider]
+  sources: [aar_guide_2024:p27, aar_guide_2024:p28]
+  must: ['(yes|must|full)']
+
+- id: r08
+  question: If my eligibility application is denied, how long do I have to appeal?
+  tags: [rider]
+  sources: [aar_guide_2024:p14]
+  must: ['60 days']
+
+- id: r09
+  question: What is the maximum ride time for a trip of 6 to 9 miles?
+  tags: [rider]
+  sources: [aar_guide_2024:p25]
+  must: ['(1 hour 35|95 minutes|1:35|one hour (and )?35)']
+
+- id: r10
+  question: If my AAR vehicle doesn't come and I take a taxi, what is the most I can tip and still be reimbursed?
+  tags: [rider]
+  sources: [aar_guide_2024:p41]
+  must: ['15']
+
+- id: r11
+  question: When can NYC Transit suspend a subscription for excessive cancellations?
+  tags: [rider]
+  sources: [aar_guide_2024:p46]
+  must: ['30', '7']
+
+- id: r12
+  question: How much of a discount can Fair Fares NYC give on an AAR trip?
+  tags: [rider]
+  sources: [aar_guide_2024:p22]
+  must: ['50']
+
+- id: c01
+  question: Under federal rules, what is the maximum fare for ADA complementary paratransit?
+  tags: [regulation]
+  sources: [cfr_49_37_f:37.131]
+  must: ['(twice|two times|double|2x)']
+
+- id: c02
+  question: Under federal rules, what happens if an agency hasn't decided on a complete paratransit application within 21 days?
+  tags: [regulation]
+  sources: [cfr_49_37_f:37.125]
+  must: ['(eligible|provided service|receive service|get service)']
+
+- id: c03
+  question: How wide are the paratransit service corridors around fixed bus routes under the ADA rules?
+  tags: [regulation]
+  sources: [cfr_49_37_f:37.131]
+  must: ['(three.fourths|3/4|0.75)']
+
+- id: c04
+  question: How far from my requested time can an agency make me schedule a paratransit pickup under federal rules?
+  tags: [regulation]
+  sources: [cfr_49_37_f:37.131]
+  must: ['(one|1) hour']
+
+- id: c05
+  question: For how many days must an agency provide paratransit service to a visitor from another area?
+  tags: [regulation]
+  sources: [cfr_49_37_f:37.127]
+  must: ['21']
+
+- id: a01
+  question: How many Access-A-Ride incidents were recorded in calendar year 2016?
+  tags: [audit]
+  sources: [nyc_audit_2018_complaints:p5, nyc_audit_2018_complaints:p8]
+  must: ['47.?001']
+
+- id: a02
+  question: According to the 2018 Comptroller audit, how many non-safety complaints were not reviewed and completed on time in 2016?
+  tags: [audit]
+  sources: [nyc_audit_2018_complaints:p19]
+  must: ['9.?029']
+
+- id: a03
+  question: How much in penalty credits did Paratransit fail to assess against its call-center contractor as of May 2015?
+  tags: [audit]
+  sources: [nys_audit_2015s17_contract:p2, nys_audit_2015s17_contract:p3, nys_audit_2015s17_contract:p7]
+  must: ['395.?925']
+
+- id: a04
+  question: What call-answering standard did the reservations contract set for the contractor?
+  tags: [audit]
+  sources: [nys_audit_2015s17_contract:p8]
+  must: ['95', '180']
+
+- id: a05
+  question: What was the estimated cost of the five-year call-center contract signed in December 2012?
+  tags: [audit]
+  sources: [nys_audit_2015s17_contract:p2, nys_audit_2015s17_contract:p6]
+  must: ['152.9']
+
+- id: a06
+  question: What share of assigned trips were vendor no-shows in 2008?
+  tags: [audit]
+  sources: [nyc_audit_2012_vendors:p4]
+  must: ['6.3']
+
+- id: a07
+  question: How many of the earlier audit's recommendations on vendor no-shows had NYCT implemented by the follow-up audit?
+  tags: [audit]
+  sources: [nyc_audit_2012_vendors:p5, nyc_audit_2012_vendors:p8]
+  must: ['(all|six|6)']
+
+- id: a08
+  question: What were the Paratransit Division's average annual costs from 2008 to 2012?
+  tags: [audit]
+  sources: [nys_audit_2012s12_carriers:p2]
+  must: ['430.4']
+
+- id: a09
+  question: How much did black car service trips grow between 2008 and 2011?
+  tags: [audit]
+  sources: [nys_audit_2012s12_carriers:p6]
+  must: ['(more than 400|over 400|40\d)']  # text says "more than 400 percent"; the table gives 409%
+
+- id: a10
+  question: How quickly must carriers give Paratransit a written accident report?
+  tags: [audit]
+  sources: [nys_audit_2012s12_carriers:p2]
+  must: ['24 hours']
+
+- id: m01
+  question: Federal rules require next-day paratransit booking. How does the AAR booking window compare?
+  tags: [multi_doc]
+  sources: [cfr_49_37_f:37.131, aar_guide_2024:p34]
+  must: ['(previous day|day before|next.day)', '(1.2|one to two|one or two|1 to 2|two days)']
+
+- id: m02
+  question: Is the Access-A-Ride fare within the federal limit for paratransit fares?
+  tags: [multi_doc]
+  sources: [cfr_49_37_f:37.131, aar_guide_2024:p21]
+  must: ['(yes|within|below|less than|under)', '(twice|two times|double|full fare|same)']
+
+- id: m03
+  question: How long do riders have to appeal an eligibility denial at AAR, and how does that compare with the federal rule?
+  tags: [multi_doc]
+  sources: [cfr_49_37_f:37.125, aar_guide_2024:p14]
+  must: ['60 days']
+
+- id: u01
+  question: What was Access-A-Ride's on-time performance in 2026?
+  tags: [unanswerable]
+  answerable: false
+
+- id: u02
+  question: How many Access-A-Ride trips were provided in 2025?
+  tags: [unanswerable]
+  answerable: false
+
+- id: u03
+  question: What is the phone number for the Staten Island Ferry lost and found?
+  tags: [unanswerable]
+  answerable: false
